@@ -1,0 +1,42 @@
+{
+  "model_version": "rf-v1.0.0-synthetic",
+  "algorithm": "RandomForestRegressor",
+  "target": "time_until_full_hours",
+  "features": [
+    "current_fill_level",
+    "recent_generation_rate_pct_per_hour",
+    "capacity_liters",
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend",
+    "prev_fill_level_4h"
+  ],
+  "trained_at_utc": "2026-12-30T16:57:39.710573+00:00",
+  "random_seed": 42,
+  "dataset_type": "synthetic",
+  "dataset_rows": 4000,
+  "train_rows": 3200,
+  "test_rows": 800,
+  "split_strategy": "GroupShuffleSplit(test_size=0.2, group=bin_group_id)",
+  "metrics": {
+    "mae_hours": 2.2809,
+    "rmse_hours": 3.739,
+    "r2_score": 0.9754
+  },
+  "baseline_model": "DummyRegressor(strategy='median')",
+  "baseline_metrics": {
+    "mae_hours": 17.3436,
+    "rmse_hours": 25.0075,
+    "r2_score": -0.0997
+  },
+  "feature_importances": {
+    "current_fill_level": 0.4554,
+    "recent_generation_rate_pct_per_hour": 0.5285,
+    "capacity_liters": 0.0014,
+    "hour_of_day": 0.0024,
+    "day_of_week": 0.0012,
+    "is_weekend": 0.0003,
+    "prev_fill_level_4h": 0.0108
+  },
+  "disclaimer": "Evaluated on held-out synthetic data only. Real-world municipal sensor records are required to establish operational accuracy."
+}
